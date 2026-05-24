@@ -1,0 +1,260 @@
+/* --- BASE & UTILITIES --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #000000;
+}
+
+/* --- NAVIGATION / NAVBAR --- */
+.navbar {
+  padding: 1.2rem 0;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  letter-spacing: -1px;
+  font-size: 1.4rem;
+  color: #000000 !important;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0.75rem;
+  color: #1a1a1a !important;
+  position: relative;
+}
+
+.navbar-nav .nav-link:after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 20px;
+  height: 2px;
+  background: #000000;
+  transition: transform 0.2s;
+}
+
+.navbar-nav .nav-link:hover:after,
+.navbar-nav .nav-link.active:after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.btn-cart-nav {
+  text-transform: uppercase;
+}
+
+/* --- HERO BANNER --- */
+.banner-produk {
+  min-height: 40vh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  margin-top: 75px;
+}
+
+.banner-produk h1 {
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+/* --- PRODUCT GRID SYSTEM --- */
+.category-section {
+  margin-bottom: 4rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 2rem;
+  padding-bottom: 0.75rem;
+}
+
+.category-title {
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 0;
+}
+
+/* Product Card Boxy Minimalist */
+.product-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: #000000;
+}
+
+.product-img {
+  height: 380px;
+  object-fit: cover;
+  width: 100%;
+  background: #f0f0f0;
+}
+
+.product-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+/* --- BUTTON CUSTOMS --- */
+.btn-outline-dark-custom {
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  color: #1a1a1a;
+  border-radius: 0;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.btn-outline-dark-custom:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+.btn-black {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0;
+  padding: 0.8rem 2rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+  border: 1px solid #000000;
+}
+
+.btn-black:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* --- RESERVASI SECTION --- */
+.reservation-section {
+  background-color: #f9f9f9;
+  border-top: 1px solid #e5e5e5;
+}
+
+.form-control, .form-select {
+  border-radius: 0 !important;
+  border: 1px solid #d1d1d1;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #000000;
+  box-shadow: none;
+}
+
+/* --- SITE FOOTER --- */
+.footer {
+  background: #111111;
+  padding: 70px 0 30px;
+  border-top: 1px solid #222222;
+}
+
+.footer-link {
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.footer-link:hover {
+  color: #ffffff !important;
+  transform: translateX(4px);
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #222222;
+  border-radius: 0;
+  transition: all 0.3s;
+  margin-right: 8px;
+}
+
+.social-links a:hover {
+  background: #ffffff;
+  color: #000000 !important;
+}
+
+.footer-category-tag {
+  background: #222222;
+  color: #888888;
+  padding: 6px 14px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: 0.2s;
+  display: inline-block;
+}
+
+.footer-category-tag:hover {
+  color: #fff;
+  background: #333333;
+}
+
+.signature-text {
+  font-size: 0.7rem;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  .product-img {
+    height: 260px;
+  }
+  .category-title {
+    font-size: 1.2rem;
+  }
+}

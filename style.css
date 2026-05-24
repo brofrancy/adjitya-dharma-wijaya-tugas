@@ -1,0 +1,240 @@
+/* --- CSS RESET & BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 999;
+}
+
+.nav-brand {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero-banner {
+    height: 80vh;
+    background-image: url('./img1/Wallpaper\ 4k.jfif');
+    background-size: cover;      /* Memaksa gambar menutupi seluruh area banner */
+    background-position: center;  /* Memastikan tengah gambar selalu berada di pusat */
+    background-repeat: no-repeat;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    padding: 0%;
+    margin-top: 10px; /* Jarak pasca navbar fixed */
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h2 {
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: #a0a0a0;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* Katalog */
+.catalog-section {
+    padding: 80px 5%;
+}
+
+.section-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 40px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid #e5e5e5;
+    padding: 10px;
+}
+
+.card-img {
+    height: 350px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    font-size: 14px;
+}
+
+.card-info {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-weight: 700;
+}
+
+/* Reservasi */
+.booking-section {
+    background-color: #f9f9f9;
+    padding: 80px 5%;
+}
+
+.booking-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.booking-container p {
+    color: #666666;
+    margin-bottom: 30px;
+}
+
+.booking-form {
+    background: #ffffff;
+    padding: 40px;
+    border: 1px solid #e5e5e5;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.booking-form input, .booking-form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d1d1;
+    outline: none;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* --- SECTION FOOTER --- */
+.site-footer {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 60px 5% 20px 5%;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.footer-brand p {
+    color: #888888;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-links h4, .footer-contact h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: #888888;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-contact p {
+    color: #888888;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #222222;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #555555;
+    font-size: 13px;
+}

@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  scroll-behavior: smooth;
+}
+
+/* Navbar Minimalis */
+.navbar {
+  padding: 1.2rem 0;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  letter-spacing: -1px;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0.75rem;
+  color: #1a1a1a !important;
+}
+
+/* Banner Promo */
+.banner-promo {
+  min-height: 35vh;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  margin-top: 75px;
+}
+
+.banner-promo h1 {
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Filter Buttons */
+.filter-btn {
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  color: #1a1a1a;
+  border-radius: 0;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Promo Card */
+.promo-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.promo-card:hover {
+  border-color: #000000;
+  transform: translateY(-5px);
+}
+
+.promo-img {
+  height: 300px;
+  object-fit: cover;
+  width: 100%;
+  background: #f0f0f0;
+}
+
+/* Badges */
+.discount-badge, .bonus-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.4rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.discount-badge { 
+  background: #000000; 
+  color: #ffffff; 
+}
+
+.bonus-badge { 
+  background: #f0f0f0; 
+  color: #000000; 
+  border-left: 1px solid #e5e5e5; 
+  border-bottom: 1px solid #e5e5e5; 
+}
+
+/* Buttons */
+.btn-outline-dark-custom {
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+}
+
+.btn-black {
+  background: #000000;
+  color: #ffffff;
+  border-radius: 0;
+  padding: 0.8rem 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid #000000;
+}
+
+/* Reservation Section */
+.reservation-section {
+  background: #f9f9f9;
+  border-top: 1px solid #e5e5e5;
+}
+
+.form-control, .form-select {
+  border-radius: 0 !important;
+  border: 1px solid #d1d1d1;
+  padding: 0.7rem;
+}
+
+/* Footer */
+.footer {
+  background: #111111;
+  padding: 60px 0 30px;
+}
+
+.footer-category-tag {
+  background: #222222;
+  color: #888888;
+  padding: 6px 14px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+  .promo-img { 
+    height: 250px; 
+  }
+}

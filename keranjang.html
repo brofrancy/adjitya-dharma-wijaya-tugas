@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Keranjang Belanja Shopify - Review pesanan dan checkout produk streetwear premium">
+  <title>Keranjang Belanja | Shopify</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <!-- Google Fonts - Modern Streetwear Style -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Favicon (Shopify) -->
+  <link rel="icon" type="image/png" href="./img1/logo shopify putih.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefefe;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      color: #111;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #eaeaea;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1a1a1a;
+      border-radius: 10px;
+    }
+
+    /* Navbar premium Shopify style */
+    .navbar {
+      padding: 1rem 0;
+      transition: all 0.25s ease;
+      background: rgba(0, 0, 0, 0.96) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar.scrolled {
+      padding: 0.6rem 0;
+      background: rgba(0,0,0,0.98) !important;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-size: 1.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin: 0 0.75rem;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .navbar-nav .nav-link:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 28px;
+      height: 2px;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover:after,
+    .navbar-nav .nav-link.active:after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* Cart table styling */
+    .cart-table {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.04);
+      background: white;
+    }
+
+    .cart-table thead th {
+      background: #111;
+      color: white;
+      font-weight: 600;
+      border: none;
+      padding: 1.2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .cart-table tbody td {
+      vertical-align: middle;
+      padding: 1rem;
+      background: white;
+      border-bottom: 1px solid #eee;
+      color: #161616;
+    }
+
+    .img-cart {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .img-cart:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-black-custom {
+      background: #000;
+      color: white;
+      border-radius: 60px;
+      padding: 0.7rem 2rem;
+      font-weight: 700;
+      transition: all 0.3s;
+      border: 2px solid #000;
+      font-size: 0.9rem;
+    }
+
+    .btn-black-custom:hover {
+      background: transparent;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    .quantity-input {
+      width: 80px;
+      text-align: center;
+      border-radius: 60px;
+      border: 1px solid #ddd;
+      padding: 0.45rem 0;
+      font-weight: 500;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .quantity-input:focus {
+      border-color: #000;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #e11d48;
+      font-size: 1.3rem;
+      transition: all 0.2s;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-remove:hover {
+      background: #fee2e2;
+      color: #be123c;
+      transform: scale(1.05);
+    }
+
+    /* Reservation Section */
+    .reservation-section {
+      background: #f8f8fa;
+      border-top: 1px solid #e9e9ef;
+      border-bottom: 1px solid #e9e9ef;
+    }
+
+    .btn-black {
+      background: #000;
+      color: white;
+      border-radius: 60px;
+      padding: 0.8rem 2rem;
+      font-weight: 700;
+      transition: 0.25s;
+      border: 2px solid #000;
+    }
+
+    .btn-black:hover {
+      background: transparent;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* footer */
+    .footer {
+      background: #0a0a0a;
+    }
+
+    .footer-link {
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: white !important;
+    }
+
+    .social-icon {
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-3px);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 768px) {
+      .cart-table thead th {
+        font-size: 0.7rem;
+        padding: 0.8rem 0.5rem;
+      }
+      .cart-table tbody td {
+        font-size: 0.75rem;
+        padding: 0.6rem 0.4rem;
+      }
+      .img-cart {
+        width: 55px;
+        height: 55px;
+      }
+      .quantity-input {
+        width: 60px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR SHOPIFY - Nama ecommerce sudah menjadi Shopify -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="navbar">
+    <div class="container">
+      <img src="./img1/logo shopify putih.png" alt="Shopify Logo" width="42" class="me-2" />
+      <a class="navbar-brand" href="index.html">Shopify</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="produk.html">Koleksi</a></li>
+          <li class="nav-item"><a class="nav-link" href="promo.html">Promo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reservasi">Reservasi</a></li>
+          <li class="nav-item"><a class="nav-link active" href="keranjang.html"><i class="bi bi-bag"></i> Pesanan</a></li>
+        </ul>
+        <a href="keranjang.html" class="btn btn-outline-light rounded-pill px-3 py-1">
+          <i class="bi bi-cart"></i> <span class="d-none d-sm-inline">Keranjang</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CART SECTION -->
+  <div class="container py-5" style="margin-top: 100px;">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-6">🛍️ KERANJANG BELANJA</h2>
+      <p class="text-secondary">Review pesanan kamu sebelum checkout di Shopify</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table cart-table" id="cartTable">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Nama Item</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody">
+          <tr class="text-center">
+            <td colspan="6" class="py-5 text-muted">Memuat keranjang Shopify... 🛒</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 gap-4">
+        <div class="bg-light px-4 py-2 rounded-4">
+          <span class="fw-semibold"><i class="bi bi-lightbulb"></i> Tips: </span>
+          <span class="text-muted small">Klik gambar untuk preview detail, hapus item dengan ikon sampah.</span>
+        </div>
+        <div class="text-end">
+          <h3 class="fw-extrabold">Total: <span id="grandTotal" class="fw-black">Rp 0</span></h3>
+          <button class="btn btn-black-custom mt-2 px-5" id="checkoutBtn"><i class="bi bi-shield-check me-1"></i> Checkout Sekarang</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="promo.html" class="btn btn-outline-dark rounded-pill px-5 py-2"><i class="bi bi-arrow-left-short"></i> Lanjut Belanja</a>
+    </div>
+  </div>
+
+  <!-- RESERVASI SECTION -->
+  <section class="reservation-section py-5" id="reservasi">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-3">Reservasi Produk <span class="text-dark">Shopify</span></h2>
+          <p class="text-muted mb-4">Kehabisan item favorit? Lakukan reservasi. Tim kami akan menginfokan via WhatsApp saat stok ready.</p>
+          <ul class="list-unstyled">
+            <li class="mb-3"><i class="bi bi-check-lg text-dark fw-bold me-2"></i> Reservasi tanpa DP, 100% aman</li>
+            <li class="mb-3"><i class="bi bi-check-lg text-dark fw-bold me-2"></i> Notifikasi WhatsApp instan</li>
+            <li class="mb-3"><i class="bi bi-check-lg text-dark fw-bold me-2"></i> Garansi original & limited edition</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="bg-white p-4 p-lg-5 rounded-4 shadow-sm border">
+            <h4 class="mb-4 fw-bold">Form Reservasi</h4>
+            <form id="reservationForm">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Nama Lengkap</label>
+                <input type="text" id="reserveName" class="form-control border rounded-pill py-2 px-3" placeholder="Nama kamu" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold">No. WhatsApp</label>
+                <input type="tel" id="reservePhone" class="form-control border rounded-pill py-2 px-3" placeholder="+62 812 3456 7890" required>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Produk Incaran</label>
+                <select id="reserveProduct" class="form-select border rounded-pill py-2 px-3">
+                  <option value="">Pilih produk streetwear</option>
+                  <option>Adidas Originals 3-Stripes Setelan Kaos dan Celana Pendek Pria</option>
+                  <option>Blackout Streetwear Set"</option>
+                  <option>Cropped Sport Jacket “White Clean Line”</option>
+                  <option>Kaos Hijau California Los Angeles</option>
+                  <option>Nike Shox TL – Thunder Blue/Volt/Black</option>
+                  <option>Adidas Campus 00s – Navy/White/Gum</option>
+                  <option>Velour Track Jacket “Crimson Toggle”</option>
+                  <option>Palace x GAP Athletic Track Pants</option>
+                  <option>VOID Denim Maxi Skirt</option>
+                  <option>REBEL INFERNO ZIP HOODIE - Red</option>
+                  <option>NAUTICAL CHAIN HARNESS</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-black w-100 py-2 rounded-pill">Kirim Reservasi</button>
+            </form>
+            <div id="reserveMessage" class="mt-3 text-center small fw-semibold"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER & SOCIAL -->
+  <div class="container-fluid py-5" style="background: #f4f4f6;">
+    <div class="container text-center">
+      <h5 class="fw-bold mb-2">#SHOPIFYCOMMUNITY</h5>
+      <div class="d-flex justify-content-center gap-4 mb-4">
+        <a href="#" class="text-dark fs-4 social-icon"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="text-dark fs-4 social-icon"><i class="bi bi-tiktok"></i></a>
+        <a href="#" class="text-dark fs-4 social-icon"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="text-dark fs-4 social-icon"><i class="bi bi-youtube"></i></a>
+      </div>
+      <h5 class="fw-semibold mb-1">Subscribe Newsletter</h5>
+      <p class="text-muted mb-3 small">Dapatkan info pre-order & promo eksklusif dari Shopify</p>
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="input-group mx-auto">
+            <input type="email" id="subscribeEmail" class="form-control rounded-pill py-2 px-3 border-0 shadow-sm" placeholder="Email kamu">
+            <button class="btn btn-black rounded-pill px-4 ms-2" id="subscribeBtn">Subscribe</button>
+          </div>
+          <div id="subscribeMessage" class="mt-2 small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER SHOPIFY -->
+  <footer class="bg-black text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-4">
+          <div class="d-flex align-items-center gap-2 mb-3 justify-content-center justify-content-md-start">
+            <img src="./img1/logo shopify putih.png" alt="Shopify logo" width="38">
+            <h5 class="fw-bold mb-0">Shopify</h5>
+          </div>
+          <p class="text-secondary small">Tempat terbaik untuk membeli aksesoris dan baju streetwear yang nyaman serta terjangkau untuk semua kalangan.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-bold mb-3">Navigasi</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="index.html" class="text-secondary text-decoration-none footer-link">Beranda</a></li>
+            <li class="mb-2"><a href="produk.html" class="text-secondary text-decoration-none footer-link">Produk</a></li>
+            <li class="mb-2"><a href="promo.html" class="text-secondary text-decoration-none footer-link">Promo</a></li>
+            <li><a href="#reservasi" class="text-secondary text-decoration-none footer-link">Reservasi</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-bold mb-3">Kontak</h6>
+          <ul class="list-unstyled text-secondary small">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i>Jl. Majapahit V, Kota Mojokerto No. 404</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i>+62 877-2977-0078</li>
+            <li><i class="bi bi-envelope-fill me-2"></i>shopify@official.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary mt-3" />
+      <p class="text-center text-secondary small mb-0">&copy; 2026 Shopify — All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL PREVIEW GAMBAR -->
+  <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-transparent border-0">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0 text-center">
+          <img id="previewImage" src="" class="img-fluid rounded-4 shadow-lg" alt="Preview produk Shopify">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ----------------------------------------------
+    // DATA PRODUK DENGAN GAMBAR YANG SESUAI TEMA SHOPIFY & STREETWEAR
+    // ----------------------------------------------
+    const shopifyCartSample = [
+     
+    ];
+
+    // Fungsi init & helper
+    function loadCartFromStorage() {
+      let stored = localStorage.getItem('cart');
+      if (!stored || JSON.parse(stored).length === 0) {
+        localStorage.setItem('cart', JSON.stringify(shopifyCartSample));
+        return [...shopifyCartSample];
+      }
+      return JSON.parse(stored);
+    }
+
+    function saveCartToStorage(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    // Render tabel keranjang dengan gambar & style premium
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartBody = document.getElementById('cartBody');
+      const grandTotalSpan = document.getElementById('grandTotal');
+
+      if (!cartBody) return;
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">🛒 Keranjang kosong. Yuk belanja koleksi terbaru Shopify! <br> <a href="promo.html" class="btn btn-sm btn-dark rounded-pill mt-2">Belanja Sekarang</a></td></tr>`;
+        grandTotalSpan.innerText = 'Rp 0';
+        return;
+      }
+
+      let grandTotal = 0;
+      let rows = '';
+
+      cart.forEach((item, idx) => {
+        const itemTotal = item.harga * item.qty;
+        grandTotal += itemTotal;
+        const imgSrc = item.img && item.img !== "" ? item.img : "./img 2/logo O.png";
+        rows += `
+          <tr>
+            <td>
+              <img src="${imgSrc}" class="img-cart" alt="${item.nama}" data-img="${imgSrc}" style="cursor:pointer; width:80px; height:80px; object-fit:cover; border-radius:16px;">
+            </td>
+            <td class="fw-semibold">${item.nama}</td>
+            <td>Rp ${item.harga.toLocaleString('id-ID')}</td>
+            <td>
+              <input type="number" min="1" value="${item.qty}" class="quantity-input" data-index="${idx}" style="width: 75px; text-align: center;">
+            </td>
+            <td class="fw-bold">Rp ${itemTotal.toLocaleString('id-ID')}</td>
+            <td>
+              <button class="btn-remove" data-index="${idx}"><i class="bi bi-trash3-fill"></i></button>
+            </td>
+          </tr>
+        `;
+      });
+
+      cartBody.innerHTML = rows;
+      grandTotalSpan.innerText = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+
+      // Event quantity change
+      document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('change', function(e) {
+          const idx = parseInt(this.getAttribute('data-index'));
+          let newQty = parseInt(this.value);
+          if (isNaN(newQty) || newQty < 1) newQty = 1;
+          let cartArr = JSON.parse(localStorage.getItem('cart')) || [];
+          if (cartArr[idx]) {
+            cartArr[idx].qty = newQty;
+            saveCartToStorage(cartArr);
+            renderCart();
+            showFloatingNotif(`✏️ Jumlah "${cartArr[idx].nama}" diubah`);
+          }
+        });
+      });
+
+      // Hapus item
+      document.querySelectorAll('.btn-remove').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const idx = parseInt(this.getAttribute('data-index'));
+          let cartArr = JSON.parse(localStorage.getItem('cart')) || [];
+          const deletedName = cartArr[idx]?.nama || 'Item';
+          cartArr.splice(idx, 1);
+          saveCartToStorage(cartArr);
+          renderCart();
+          showFloatingNotif(`🗑️ ${deletedName} dihapus dari keranjang`);
+        });
+      });
+
+      // Preview gambar modal
+      document.querySelectorAll('.img-cart').forEach(img => {
+        img.addEventListener('click', function(e) {
+          const fullImg = this.getAttribute('data-img') || this.src;
+          const modalEl = document.getElementById('imageModal');
+          const previewImg = document.getElementById('previewImage');
+          if (previewImg) previewImg.src = fullImg;
+          const bsModal = new bootstrap.Modal(modalEl);
+          bsModal.show();
+        });
+      });
+    }
+
+    function showFloatingNotif(msg) {
+      const notifDiv = document.createElement('div');
+      notifDiv.innerHTML = `<div style="position:fixed; bottom:25px; right:25px; background:#1e1e1e; color:white; padding:12px 28px; border-radius:40px; z-index:1100; font-weight:500; backdrop-filter: blur(8px); box-shadow:0 8px 20px rgba(0,0,0,0.2);">${msg}</div>`;
+      document.body.appendChild(notifDiv);
+      setTimeout(() => notifDiv.remove(), 2000);
+    }
+
+    // Checkout action
+    function handleCheckout() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      if (cart.length === 0) {
+        showFloatingNotif('⚠️ Keranjang kosong, yuk tambahin dulu!');
+        return;
+      }
+      // Simulasi checkout sukses & reset keranjang
+      localStorage.setItem('cart', JSON.stringify([]));
+      renderCart();
+      showFloatingNotif('✅ Pesanan berhasil! Terima kasih sudah berbelanja di Shopify.');
+    }
+
+    // Reservasi form handler
+    const reservationForm = document.getElementById('reservationForm');
+    const reserveMsgDiv = document.getElementById('reserveMessage');
+    if (reservationForm) {
+      reservationForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('reserveName').value.trim();
+        const phone = document.getElementById('reservePhone').value.trim();
+        const product = document.getElementById('reserveProduct').value;
+        if (!name || !phone || !product) {
+          reserveMsgDiv.innerHTML = '<span class="text-danger">⚠️ Lengkapi semua data reservasi!</span>';
+        } else {
+          reserveMsgDiv.innerHTML = '<span class="text-success">✅ Reservasi diterima! Admin akan menghubungi via WhatsApp dalam 1x24 jam.</span>';
+          reservationForm.reset();
+          setTimeout(() => reserveMsgDiv.innerHTML = '', 3500);
+        }
+      });
+    }
+
+    // Subscribe newsletter
+    const subBtn = document.getElementById('subscribeBtn');
+    const subEmailInput = document.getElementById('subscribeEmail');
+    const subMsgSpan = document.getElementById('subscribeMessage');
+    if (subBtn) {
+      subBtn.addEventListener('click', () => {
+        const email = subEmailInput.value.trim();
+        const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+        if (!email) {
+          subMsgSpan.innerHTML = '<span class="text-danger">Masukkan email dulu ya!</span>';
+        } else if (!emailRegex.test(email)) {
+          subMsgSpan.innerHTML = '<span class="text-danger">Email tidak valid.</span>';
+        } else {
+          subMsgSpan.innerHTML = '<span class="text-success">🎉 Sukses! Check inbox untuk promo terbaru.</span>';
+          subEmailInput.value = '';
+          setTimeout(() => subMsgSpan.innerHTML = '', 3000);
+        }
+      });
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // Smooth scroll untuk internal link
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const targetElem = document.querySelector(targetId);
+        if (targetElem) {
+          e.preventDefault();
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const collapseNav = document.querySelector('.navbar-collapse');
+          if (collapseNav && collapseNav.classList.contains('show')) {
+            new bootstrap.Collapse(collapseNav).hide();
+          }
+        }
+      });
+    });
+
+    // Inisialisasi halaman saat DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pastikan localStorage tidak kosong, jika kosong isi sample data
+      const existing = localStorage.getItem('cart');
+      if (!existing) {
+        localStorage.setItem('cart', JSON.stringify(shopifyCartSample));
+      } else {
+        const parsed = JSON.parse(existing);
+        if (parsed.length === 0) {
+          localStorage.setItem('cart', JSON.stringify(shopifyCartSample));
+        }
+      }
+      renderCart();
+
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (checkoutBtn) checkoutBtn.addEventListener('click', handleCheckout);
+    });
+  </script>
+</body>
+</html>
